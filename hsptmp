@@ -1,0 +1,475 @@
+	var_0 = 3
+	var_1 = 0
+	var_2 = 10
+	var_3 = 4
+	var_6=3
+*label_00
+*label_01
+	exist "save"
+	if ( strsize > 1 ) {
+		bload "save", var_4
+	}
+	title "Block_Crasher"
+	
+	screen 0,360,170
+	cls 4
+
+	
+	var_0=var_6
+	color 0, 100, 255
+	pos 10, 150
+	mes "*HIGH SCORE " + var_4
+	color 255, 255, 255
+	pos 2, 1
+	mes "RULE CONFIG"
+	pos 296, 1
+	if ( var_5 != 1 ) {
+		button "START", *label_02
+	}
+	if ( var_5 == 1 ) {
+		button "START", *label_03
+	}
+	pos 60, 85
+	mes "ボール数"
+	input var_0, 40, 20, 3
+	pos 159, 30
+	mes " チート"
+	if ( var_1 == 1 ) {
+		button "OK", *label_18
+	}
+	if ( var_1 == 0 ) {
+		button "NG", *label_19
+	}
+	pos 250, 30
+	mes "垂直移動"
+	if suito=0 :button "OK",*suitoON
+	if suito=1 :button "NG",*suitoOF
+	pos 250, 85
+	mes "ブロック横幅"
+	input var_2, 40, 20, 2
+	pos 150, 85
+	mes "ブロック縦幅"
+	input var_3, 40, 20, 2
+	stop
+*label_02
+	var_6 = var_0
+	cls 4
+	var_5 = 0
+	color 255, 0, 0
+	if ( var_2 <= 0 ) {
+		pos 180, 105
+		mes "※"
+		var_5 = 1
+	}
+	if ( var_3 <= 0 ) {
+		pos 40, 105
+		mes "※"
+		var_5 = 1
+	}
+	if ( var_2 > 10 ) {
+		pos 180, 105
+		mes "※"
+		var_5 = 1
+	}
+	if ( var_3 > 10 ) {
+		pos 40, 105
+		mes "※"
+		var_5 = 1
+	}
+	if ( var_0 < 1 ) {
+		pos 40, 50
+		mes "※"
+		var_5 = 1
+	}
+	if ( var_5 == 1 ) {
+		goto *label_01
+	}
+*label_03
+	if ( var_2 <= 0 ) {
+		var_2 = 1
+	}
+	if ( var_3 <= 0 ) {
+		var_2 = 1
+	}
+	if ( var_2 > 10 ) {
+		var_3 = 10
+	}
+	if ( var_3 > 10 ) {
+		var_3 = 10
+	}
+	if ( var_0 < 1 ) {
+		var_0 = 1
+	}
+	
+	
+	var_0 = var_6
+	var_7 = 0
+	var_8 = 0
+	var_9 = 1
+	var_10 = 1
+	var_11 = 0
+	var_12 = 1
+	var_13 = 0
+	var_14 = 0
+*label_04
+	var_15 = 0
+	var_16 = 0
+	var_17 = 4
+	var_18 = 0
+	var_19 = 0
+	var_20 = 255
+	var_21 = 0
+	var_22 = 0
+	dim var_23, 10, 10
+	screen 0,360,540
+*label_05
+	var_24 = 0
+	var_25 = 0
+	var_26 = 0
+	var_27 = 240
+	var_28 = 500
+	var_29 = 180
+	var_30 = 0
+*label_06
+	redraw 0
+	color 0, 0, 0
+	boxf
+	color 255, 255 - (var_9 - 1) * 51, 255
+	pos var_27-5, var_28
+	if ( var_9 != 6 ) {
+		if 0=var_0\7 : if (var_2+var_3)\7=0 :pset : sss=1
+		if sss=0 : mes "●"
+			
+	}
+	if ( var_9 > 5 ) :if ( var_9 < 8 ){
+		if ( var_0 > 0 ) {
+			mes "" + var_10
+		}
+	}
+	if ( var_9 > 5 ) {
+		if ( var_11 < 150 ) {
+			var_11 += 1
+		}
+	}
+	if ( var_9 > 5 ) {
+		if ( var_11 >= 150 ) {
+			var_11 = 0
+		}
+	}
+	if ( var_11 == 0 ) {
+		var_10 *= 2
+	}
+	if ( var_10 > 999999 ) {
+		var_10 = 1
+	}
+	getkey var_21, 82
+	if ( var_21 == 1 ) {
+		goto *label_03
+	}
+	getkey var_21, 84
+	if ( var_21 == 1 ) {
+		await 300
+		goto *label_00
+	}
+	if ( var_24 == 0 ) {
+		goto *label_08
+	}
+	if ( var_24 == 1 ) {
+		goto *label_07
+	}
+*label_07
+	if ( var_28 < 130 ) {
+		var_24 = 0
+	}
+	if ( var_30 == 1 ) {
+		var_24 = 0
+	}
+	goto *label_09
+*label_08
+	if ( var_28 > 510 ) {
+		if ( var_30 == 1 ) {
+			var_24 = 1
+		}
+	}
+	if ( var_30 == 2 ) {
+		var_24 = 1
+	}
+	goto *label_09
+*label_09
+	if ( var_28 > 0 ) {
+		if ( var_25 == 0 ) {
+			goto *label_11
+		}
+	}
+	if ( var_28 < 512 ) {
+		if ( var_25 == 1 ) {
+			goto *label_10
+		}
+	}
+*label_10
+	if ( var_30 == 3 ) {
+		var_25 = 0
+	}
+	if ( var_28 < 512 ) {
+		if ( var_27 > 340 ) {
+			var_25 = 0
+		}
+	}
+	goto *label_12
+*label_11
+	if ( var_30 == 3 ) {
+		var_25 = 1
+	}
+	if ( var_28 > 0 ) {
+		if ( var_27 < 0 ) {
+			var_25 = 1
+		}
+	}
+	goto *label_12
+*label_12
+	if ( var_24 == 0 ) {
+		var_16 = var_12
+	}
+	if ( var_24 == 1 ) {
+		var_16 = -var_12
+	}
+	if ( var_25 == 0 ) {
+		var_15 = -var_12 - var_26
+		if var_15=0  : if suito=1: var_15 =-1 
+	}
+	if ( var_25 == 1 ) {
+		var_15 = var_12 + var_26
+		if var_15=0  : if suito=1: var_15 =1
+	}
+	var_31 = var_29
+	var_17 = var_12 + 2
+	pos var_29, 530
+	color 200, var_26 * 10, var_7
+	mes "■■■■"
+	getkey var_32, 67
+	getkey var_33, 68
+	if ( var_1 == 1 ) {
+		if ( var_32 == 1 ) {
+			var_34 = 1
+		}
+	}
+	if ( var_33 == 1 ) {
+		var_34 = 0
+	}
+	if ( var_34 >= 1 ) {
+		var_29 = var_27 - 20
+	}
+	if ( var_35 != 0 ) {
+		getkey var_18, 37
+		getkey var_19, 39
+		if ( var_19 == var_18 ) {
+			goto *label_13
+		}
+		if ( var_19 == 1 ) {
+			if ( var_29 < 300 ) {
+				var_29 += var_17
+			}
+		}
+		if ( var_18 == 1 ) {
+			if ( var_29 > 0 ) {
+				var_29 -= var_17
+			}
+		}
+	}
+*label_13
+	var_27 += var_15
+	var_28 += var_16
+	var_30 = 0
+	if ( var_28 > 515 ) {
+		if ( var_28 < 530 ) {
+			if ( var_29 - 10 < var_27 ) {
+				if ( var_29 + 70 > var_27 ) {
+					var_30 = 1
+				}
+			}
+		}
+	}
+	if ( var_30 == 1 ) {
+		if ( var_29 < var_31 ) {
+			if ( var_25 == 0 ) {
+				var_26 += 1
+		
+				
+			}
+		}
+	}
+	if ( var_30 == 1 ) {
+		if ( var_29 > var_31 ) {
+			if ( var_25 == 1 ) {
+				var_26 += 1
+				
+						}
+		}
+	}
+	if ( var_30 == 1 ) {
+		if ( var_29 < var_31 ) {
+			if ( var_25 == 1 ) {
+				var_26 -= 1
+				
+			}
+		}
+	}
+	if ( var_30 == 1 ) {
+		if ( var_29 > var_31 ) {
+			if ( var_25 == 0 ) {
+				var_26 -= 1
+				
+			}
+		}
+	}
+	if ( var_26 < -var_12 ) {
+		var_26 = 0
+		var_25 += 1
+		if ( var_25 == 2 ) {
+			var_25 = 0
+		}
+	}
+	var_36 = 8 + (10 - var_2) * 15
+	var_37 =170 + var_13
+	var_38 = 0
+*label_14
+	exgoto var_38, 1, var_2, *label_17
+	var_39 = 0
+*label_15
+	exgoto var_39, 1, var_3, *label_16
+	var_40 = var_36 + var_38 * 35
+	var_41 = var_37 + var_39 * 35
+	pos var_40, var_41
+	if ( var_23(var_38, var_39) == 0 ) {
+		font "MS UI Gothic",27
+		color 200,var_7,var_26 * 10
+		mes "■"
+		if ( var_27 >= var_40 ) {
+			if ( var_27 <= var_40 + 30 ) {
+				if ( var_28 >= var_41 ) {
+					if ( var_28 <= var_41 + 30 ) {
+						var_30 = 0
+						if ( var_28 <= var_41 - 3 ) {
+							var_30 = 2
+						}
+						if ( var_27 <= var_40 + 3 ) {
+							var_30 = 3
+						}
+						if ( var_27 >= var_40 + 27 ) {
+							var_30 = 3
+						}
+						if ( var_30 == 0 ) {
+							var_30 = 1
+						}
+						var_23(var_38, var_39) = 1
+						var_8 += 1
+						var_22 += 1
+						var_14 += 10 * (var_12 + var_26) + 5
+					}
+				}
+			}
+		}
+	}
+	var_39 += 1
+	goto *label_15
+	
+*label_16
+	var_38 += 1
+	goto *label_14
+*label_17
+	font "MS UI Gothic",18
+	if ( var_28 > 540 ) {
+		if ( var_0 > 1 ) {
+			
+			var_0 -= 1
+			var_35 = 0
+			var_14 = 0.75*var_7
+		
+			goto *label_05
+		
+		}
+	}
+	if ( var_14 != var_7 ) {
+		if ( var_14 > var_7 ) {
+			var_7 += 3
+		}
+		if ( var_7 > var_14 ) {
+			var_7 -= 3
+		}
+	}
+	if ( var_28 > 540 ) {
+		if ( var_0 <= 1 ) {
+			pos 100, 360
+			if ( var_22 != var_3 * var_2 * var_9 ) {
+				var_0 = 0
+				var_13 += 3
+				mes "     -GAME OVER-"
+				mes "Plese push to R or T key"
+				mes
+				mes
+				if ( var_1 == 0 ) {
+					if ( var_4 <= var_7 ) {
+						var_4 = var_7
+						color 0, 255, 100
+						mes "    HIGH SCORE＞" + var_7
+						bsave "save", var_4
+					}
+				}
+			}
+		}
+	}
+	if ( var_22 >= var_3 * var_2  ) {
+		pos 140, 270
+		color 200, 200, 0
+		mes "★PERFECT★"
+		if ( var_28 > 500 ) {
+			var_9 += 1
+			goto *label_04
+		}
+	}
+	color 255, 255, 255
+	pos 0, 5
+	mes "Score " + var_7
+	mes "Level " + var_12
+	mes "Bonus x" + (var_26 + var_12)
+	mes
+	mes "Reset-[R]key   "
+	mes "Title-[T]key"
+	pos 300, 100
+	mes "●×" + var_0
+	pos 0, 115
+	var_42 = -var_12
+	if ( var_26 == var_42 ) {
+		if ( var_28 < 130 ): if suito=0 {
+			var_26 = 3
+			var_20 = 0
+		}
+	}
+	color var_20, 255, var_20
+	mes "____________________________________________________________________________"
+	var_20 = 255
+	if ( var_8 == var_3 * var_2 * 1 + 1 ) {
+		var_8 = 0
+		var_12 += 1
+	}
+	if ( var_35 == 0 ) {
+		if ( var_30 != 0 ) {
+			var_35 = 1
+		}
+	}
+	redraw 1
+	await 10
+	goto *label_06
+	stop
+*label_18
+	var_1 = 0
+	goto *label_01
+*label_19
+	var_1 = 1
+	goto *label_01
+*suitoON
+	suito=1
+	goto *label_01
+*suitoof
+	suito=0
+	goto *label_01
